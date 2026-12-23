@@ -17,33 +17,32 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://xenaja.github.io/pulsing-landing/">
 <meta name="theme-color" content="#081d33">
+<meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/hero-art.webp" fetchpriority="high">
 <style>
 :root{
-  color-scheme:light dark;
+  color-scheme:light;
   --navy:#081d33; --milk:#f1e8da; --gold:#d8b07a; --gold2:#f0cf9c;
-  --paper:light-dark(#f6f0e6,#0b2139);
-  --paper2:light-dark(#ece2d2,#0f2944);
-  --ink:light-dark(#0b1f36,#efe6d8);
-  --muted:light-dark(#46536a,#b9c3d0);
-  --accent:light-dark(#8f6a36,#d8b07a);
-  --line:light-dark(#c9a874,#8d7350);
-  --btn:light-dark(#0b1f36,#d8b07a);
-  --btn-ink:light-dark(#f6f0e6,#081d33);
+  --paper:#f6f0e6;
+  --paper2:#ece2d2;
+  --ink:#0b1f36;
+  --muted:#46536a;
+  --accent:#8f6a36;
+  --line:#c9a874;
+  --btn:#0b1f36;
+  --btn-ink:#f6f0e6;
   --display:"Jost","Futura","Century Gothic",system-ui,sans-serif;
   --text:"Golos Text","Segoe UI",system-ui,sans-serif;
   --wrap:1200px;
   --pad:max(5vw,20px);
   --sec:clamp(72px,10vw,128px);
 }
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%;background:#081d33}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--text);overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:var(--display);font-weight:300;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.01em}
@@ -69,7 +68,8 @@ section{padding:var(--sec) var(--pad);position:relative}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .dark .btn.ghost{color:var(--gold2)}
-.btn.ghost:hover{background:color-mix(in srgb,var(--line) 14%,transparent)}
+.btn.ghost:hover{background:rgba(201,168,116,.14)}
+.dark .btn.ghost:hover{background:rgba(216,176,122,.14)}
 
 /* сигнатура: тонкая золотая волна */
 .wave{display:block;width:100%;height:18px;color:var(--line);overflow:visible;fill:none;stroke:currentColor;stroke-width:1}
