@@ -59,11 +59,18 @@ a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .wrap{max-width:var(--wrap);margin:0 auto}
 section{padding:var(--sec) var(--pad);position:relative}
 /* мягкие волнообразные стыки блоков: волна цвета следующего блока */
-.hero::after,section:not(.final)::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(18px,3vw,40px);z-index:2;pointer-events:none;
+.hero::after,section:not(.final,.how,.about)::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(18px,3vw,40px);z-index:2;pointer-events:none;
   background:var(--next);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C240 4 480 4 720 20 S1200 38 1440 16 V40 H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C240 4 480 4 720 20 S1200 38 1440 16 V40 H0Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .what::after,.why::after,.gift::after{transform:scaleX(-1)}
 .hero{--next:var(--paper)}.what{--next:var(--paper2)}.inside{--next:var(--paper)}.why{--next:var(--paper2)}.how{--next:var(--navy)}.gift{--next:var(--paper)}.about{--next:var(--navy)}
 .hero::after{height:clamp(14px,2vw,28px)}
+/* светлый блок перед тёмным: нижний край сам волнистый, тёмный блок с градиентом заходит под него без шва */
+:root{--wh:clamp(18px,3vw,40px)}
+.about{background:var(--paper)}
+.how,.about{z-index:1;
+  -webkit-mask:linear-gradient(#000,#000) top/100% calc(100% - var(--wh) + 1px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H1440 V16 C1200 38 960 36 720 20 C480 4 240 4 0 22Z'/%3E%3C/svg%3E") bottom/100% var(--wh) no-repeat;
+  mask:linear-gradient(#000,#000) top/100% calc(100% - var(--wh) + 1px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0 H1440 V16 C1200 38 960 36 720 20 C480 4 240 4 0 22Z'/%3E%3C/svg%3E") bottom/100% var(--wh) no-repeat}
+.gift,.final{margin-top:calc(-1 * var(--wh));padding-top:calc(var(--sec) + var(--wh))}
 .dark{background:var(--navy);color:var(--milk);--ink:#efe6d8;--muted:#c3cbd6;--accent:var(--gold);--line:var(--gold);--btn:var(--gold);--btn-ink:var(--navy)}
 
 /* кнопки: капсула, как плашка на сертификате */
