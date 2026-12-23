@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru"><!-- для черновика с метками недостающих данных: data-env="dev" -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Палсинг в Петербурге</title>
+<meta name="claude:search" content="Одностраничный лендинг практики палсинга, мягкой телесной релаксации с ритмичными покачиваниями, с записью до конца марта. Посетитель узнаёт, что это и как проходит сеанс, и пишет мастеру в мессенджер, чтобы записаться или купить подарочный сертификат. Тёмно-синий бархатный фон, тонкие золотые линии-волны, молочные блоки.">
+<meta name="description" content="Палсинг — массаж через мягкое ритмичное покачивание. Санкт-Петербург, центр и Приморский район, запись до конца марта. Ксения Телегина: запись на сеанс и именные подарочные сертификаты.">
+<meta property="og:title" content="Палсинг. Дайте себе выдохнуть или подарите глубокий отдых любимым">
+<meta property="og:description" content="Массаж через мягкое ритмичное покачивание. Санкт-Петербург, до праздников и после — запись до конца марта.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xenaja.github.io/palsing-landing/">
+<meta property="og:image" content="https://xenaja.github.io/palsing-landing/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://xenaja.github.io/palsing-landing/">
+<meta name="theme-color" content="#081d33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero-art.webp" fetchpriority="high">
+<style>
+:root{
+  color-scheme:light dark;
+  --navy:#081d33; --milk:#f1e8da; --gold:#d8b07a; --gold2:#f0cf9c;
+  --paper:light-dark(#f6f0e6,#0b2139);
+  --paper2:light-dark(#ece2d2,#0f2944);
+  --ink:light-dark(#0b1f36,#efe6d8);
+  --muted:light-dark(#46536a,#b9c3d0);
+  --accent:light-dark(#8f6a36,#d8b07a);
+  --line:light-dark(#c9a874,#8d7350);
+  --btn:light-dark(#0b1f36,#d8b07a);
+  --btn-ink:light-dark(#f6f0e6,#081d33);
+  --display:"Jost","Futura","Century Gothic",system-ui,sans-serif;
+  --text:"Golos Text","Segoe UI",system-ui,sans-serif;
+  --wrap:1200px;
+  --pad:max(5vw,20px);
+  --sec:clamp(72px,10vw,128px);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--display);font-weight:300;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--gold);color:var(--navy);padding:10px 16px;border-radius:99px;z-index:20}
+.skip:focus{top:12px}
+.wrap{max-width:var(--wrap);margin:0 auto}
+section{padding:var(--sec) var(--pad)}
+.dark{background:var(--navy);color:var(--milk);--ink:#efe6d8;--muted:#c3cbd6;--accent:var(--gold);--line:var(--gold);--btn:var(--gold);--btn-ink:var(--navy)}
+
+/* кнопки: капсула, как плашка на сертификате */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:99px;font:500 16px/1.2 var(--text);text-decoration:none;cursor:pointer;border:1px solid var(--btn);background:var(--btn);color:var(--btn-ink);transition:transform .18s ease-out,background-color .18s ease-out}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.dark .btn.ghost{color:var(--gold2)}
+.btn.ghost:hover{background:color-mix(in srgb,var(--line) 14%,transparent)}
+
+/* сигнатура: тонкая золотая волна */
+.wave{display:block;width:100%;height:18px;color:var(--line);overflow:visible;fill:none;stroke:currentColor;stroke-width:1}
+.divider{color:var(--line);width:min(100%,320px)}
+.mark{width:36px;height:14px;color:var(--accent);flex:none;fill:none;stroke:currentColor;stroke-width:1.2}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-rows:auto auto 1fr auto;overflow:hidden;
+  background:radial-gradient(120% 80% at 70% 10%,#10304f 0%,var(--navy) 60%) var(--navy)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--pad);position:relative;z-index:3;font-size:15px}
+.top a{color:var(--gold2);text-decoration:none;padding:12px 0;border-bottom:1px solid transparent}
+.top a:hover{border-color:var(--gold)}
+.top span{color:#c3cbd6}
+.art{position:relative;z-index:1;height:min(30svh,420px)}
+.art img{width:100%;height:100%;object-fit:cover;object-position:30% 40%;
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
+.hero-body{position:relative;z-index:2;padding:0 var(--pad) 36px;align-self:end}
+.brand{font:300 clamp(40px,9vw,92px)/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--gold2);margin-right:-.18em}
+.hero .divider{margin:clamp(14px,2vw,22px) 0 clamp(16px,2.4vw,26px)}
+.hero h1{font-size:clamp(28px,3.4vw,42px);line-height:1.12;color:var(--milk);max-width:18ch}
+.hero .lead{margin-top:14px;max-width:36ch;color:#cfd6df;font-size:clamp(17px,1.6vw,19px)}
+.hero .btns{margin-top:28px}
+.meta{margin-top:18px;color:#aab5c3;font-size:15px}
+.flow{position:relative;z-index:1;height:64px;color:var(--gold);opacity:.5}
+.flow svg{width:100%;height:100%}
+.flow g{animation:drift 16s linear infinite}
+@keyframes drift{to{transform:translateX(-720px)}}
+@media (min-width:1024px){
+  .hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr auto}
+  .top{grid-column:1/-1}
+  .art{grid-column:2;grid-row:2;height:auto;align-self:center;margin-left:-14%}
+  .art img{height:auto;aspect-ratio:1156/430;object-position:center;
+    -webkit-mask-image:radial-gradient(50% 50% at 54% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(50% 50% at 54% 50%,#000 62%,transparent 100%)}
+  .hero-body{grid-column:1;grid-row:2;align-self:center;padding:0 0 0 var(--pad)}
+  .flow{grid-column:1/-1;grid-row:3}
+}
+@media (prefers-reduced-motion:reduce){.flow g{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+
+/* ЧТО ТАКОЕ */
+.what .wrap{display:grid;gap:40px;align-items:center}
+.what .text{display:grid;gap:20px;max-width:58ch}
+.what .text p{color:var(--muted)}
+.what .text p.first{color:var(--ink);font-size:clamp(18px,1.7vw,20px)}
+.facts{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:14px}
+.facts li{display:flex;gap:14px;align-items:flex-start}
+.facts .mark{margin-top:6px}
+.photo{margin:0}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 16px 16px}
+@media (min-width:860px){.what .wrap{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:72px}}
+
+/* ВНУТРИ */
+.inside{background:var(--paper2);text-align:center}
+.inside h2{max-width:20ch;margin:0 auto}
+.inside .intro{margin:20px auto 0;max-width:46ch;color:var(--muted);font-size:clamp(18px,1.7vw,20px)}
+.depth{list-style:none;padding:0;margin:44px auto 0;max-width:820px;display:grid;gap:6px}
+.depth li{font:300 clamp(24px,3vw,34px)/1.3 var(--display)}
+.depth li:nth-child(2){color:var(--accent)}
+.inside .outro{margin:40px auto 0;max-width:40ch;color:var(--ink)}
+.inside .divider{margin:40px auto 0}
+
+/* ДЛЯ ЧЕГО + ЧТО ЗАМЕЧАЮТ */
+.why .wrap{display:grid;gap:56px}
+.col h2{max-width:16ch}
+.col .intro{margin-top:14px;color:var(--muted);max-width:44ch}
+.list{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
+.list li{padding:20px 0;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:flex-start;font:300 clamp(20px,2vw,24px)/1.35 var(--display)}
+.list .mark{margin-top:.5em}
+.note{margin-top:24px;font-size:15px;color:var(--muted);max-width:56ch}
+@media (min-width:960px){.why .wrap{grid-template-columns:1fr 1fr;gap:72px}}
+
+/* КАК ПРОХОДИТ */
+.how{background:var(--paper2)}
+.how .wrap{display:grid;gap:44px}
+.how .head{display:grid;gap:24px;align-content:start}
+.chips{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.chips li{display:flex;gap:12px;align-items:flex-start;color:var(--ink)}
+.chips .mark{margin-top:6px}
+.video{margin:0;width:min(100%,360px);justify-self:center}
+.video video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;background:var(--navy);box-shadow:0 0 0 1px var(--line),0 24px 48px -24px rgba(8,29,51,.45)}
+.video figcaption{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{position:relative;display:grid;grid-template-columns:56px 1fr;gap:18px;padding-bottom:30px;counter-increment:s}
+.steps li::before{content:counter(s);font:300 30px/1 var(--display);color:var(--accent);width:56px;height:56px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:var(--paper2)}
+.steps li::after{content:"";position:absolute;left:28px;top:60px;bottom:4px;width:1px;background:var(--line);opacity:.6}
+.steps li:last-child{padding-bottom:0}
+.steps li:last-child::after{display:none}
+.steps p{padding-top:13px;font-size:18px}
+@media (min-width:860px){.how .wrap{grid-template-columns:minmax(0,7fr) minmax(0,4fr);grid-template-rows:auto 1fr;column-gap:72px;row-gap:48px}.how .steps{align-self:start}.how .head{grid-column:1}.how .steps{grid-column:1}.video{grid-column:2;grid-row:1/3;align-self:center;justify-self:end}}
+
+/* СЕРТИФИКАТ */
+.gift{background:radial-gradient(90% 70% at 20% 30%,#123555 0%,var(--navy) 65%) var(--navy)}
+.gift .wrap{display:grid;gap:44px;align-items:center}
+.cert{margin:0}
+.cert img{width:100%;border-radius:10px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(216,176,122,.35)}
+.gift .text{display:grid;gap:20px}
+.gift .text > p{color:#cfd6df;max-width:52ch}
+.terms{margin:8px 0 0;border-top:1px solid rgba(216,176,122,.4)}
+.terms div{display:grid;grid-template-columns:minmax(0,8.5em) 1fr;gap:16px;padding:14px 0;border-bottom:1px solid rgba(216,176,122,.4)}
+.terms dt{color:#aab5c3;font-size:15px;padding-top:2px}
+.terms dd{margin:0;color:var(--milk)}
+.terms dd.price{font:300 26px/1.2 var(--display);color:var(--gold2);font-variant-numeric:tabular-nums}
+@media (min-width:960px){.gift .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px}}
+
+/* ОБО МНЕ */
+.about .wrap{display:grid;gap:40px;align-items:center}
+.portrait{margin:0;width:min(100%,380px)}
+.portrait img,.portrait .mono{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px 16px 220px 220px}
+.mono{display:grid;place-items:center;background:var(--navy);color:var(--gold2);font:300 120px/1 var(--display)}
+.about .text{display:grid;gap:18px;max-width:56ch}
+.about .text p{color:var(--muted)}
+.about .text p.bio{color:var(--ink);font-size:clamp(18px,1.7vw,20px)}
+.reviews{display:grid;gap:16px;margin-top:8px}
+.reviews blockquote{margin:0;padding:20px 22px;border-radius:16px;background:var(--paper2)}
+.reviews cite{display:block;margin-top:10px;font-style:normal;font-size:15px;color:var(--muted)}
+@media (min-width:860px){.about .wrap{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:72px}}
+
+/* ФИНАЛ */
+.final{text-align:center;padding-bottom:40px;background:radial-gradient(80% 60% at 50% 0%,#123555 0%,var(--navy) 70%) var(--navy)}
+.final h2{max-width:18ch;margin:0 auto;color:var(--gold2)}
+.final .divider{margin:28px auto}
+.final .wrap > p{color:#cfd6df;max-width:48ch;margin:0 auto}
+.info{list-style:none;padding:0;margin:32px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.info li{padding:10px 20px;border:1px solid rgba(216,176,122,.45);border-radius:99px;font-size:16px;color:var(--milk)}
+.info b{font-weight:400;color:var(--gold2)}
+.final .btns{justify-content:center;margin-top:32px}
+.contacts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:36px}
+.contacts a{color:var(--gold2);text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(216,176,122,.4)}
+.contacts a:hover{border-color:var(--gold2)}
+.caution{margin:56px auto 0;max-width:62ch;font-size:14px;color:#a7b2c1}
+footer{margin-top:32px;padding-top:24px;border-top:1px solid rgba(216,176,122,.25);font-size:14px;color:#94a1b2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px}
+
+/* мобильная полоса действий */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(8,29,51,.95);border-top:1px solid rgba(216,176,122,.3);transform:translateY(110%);transition:transform .2s ease-out;
+  --btn:var(--gold);--btn-ink:var(--navy);--ink:#efe6d8;--line:var(--gold)}
+.bar.on{transform:none}
+.bar .btn{flex:1;min-height:48px;padding:12px 10px;font-size:15px}
+.bar .btn.ghost{color:var(--gold2)}
+@media (max-width:1023.98px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+@media (min-width:1024px){.bar{display:none}}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
+
+/* диалог «написать» */
+dialog{border:0;padding:0;background:var(--navy);color:var(--milk);width:min(100% - 24px,460px);border-radius:20px;box-shadow:0 0 0 1px rgba(216,176,122,.35),0 40px 80px rgba(0,0,0,.5);
+  --btn:var(--gold);--btn-ink:var(--navy);--ink:#efe6d8;--line:var(--gold)}
+dialog::backdrop{background:rgba(4,14,26,.7)}
+.dlg{position:relative;padding:28px 24px 24px;display:grid;gap:16px}
+.dlg h3{font-size:28px;line-height:1.15;color:var(--gold2);padding-right:48px}
+.dlg p{color:#c3cbd6;font-size:16px}
+.dlg .msg{padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.06);border:1px dashed rgba(216,176,122,.45);color:var(--milk)}
+.chan{display:grid;gap:10px}
+.chan .btn{width:100%}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(216,176,122,.4);background:transparent;color:var(--gold2);font-size:22px;line-height:1;cursor:pointer}
+.x:hover{background:rgba(216,176,122,.12)}
+.copy{justify-self:start;background:none;border:0;color:var(--gold2);font:inherit;font-size:15px;padding:10px 0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.status{min-height:1.2em;font-size:14px;color:#aab5c3}
+
+/* недостающие данные: метки видны только в dev; в prod элемент с data-row скрывается (план Б) */
+html[data-env="dev"] [data-pending]{outline:2px dashed #e0725a;outline-offset:3px;position:relative}
+html[data-env="dev"] [data-pending]::after{content:"ЖДЁМ: " attr(data-pending);position:absolute;left:0;top:-22px;z-index:5;font:500 11px/1 ui-monospace,monospace;color:#b4442f;background:#fff;padding:3px 6px;border-radius:4px;white-space:nowrap}
+html:not([data-env="dev"]) [data-pending][data-row]{display:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#what">К содержанию</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="w" viewBox="0 0 36 14"><path d="M1 7 C 6 1, 12 1, 18 7 S 30 13, 35 7"/></symbol>
+  <symbol id="line" viewBox="0 0 200 18" preserveAspectRatio="none"><path d="M0 9 C 25 1, 50 1, 75 9 S 125 17, 150 9 S 190 3, 200 7"/></symbol>
+</svg>
+
+<header class="hero dark" id="top">
+  <div class="top">
+    <span>Санкт-Петербург</span>
+    <a href="#gift">Подарочный сертификат</a>
+  </div>
+
+  <div class="art">
+    <img src="assets/hero-art.webp" width="1156" height="430" alt="Золотой линией нарисован человек, который лежит расслабившись, и руки мастера на его спине" fetchpriority="high">
+  </div>
+
+  <div class="hero-body">
+    <p class="brand" aria-hidden="true">Палсинг</p>
+    <svg class="wave divider" aria-hidden="true"><use href="#line"/></svg>
+    <h1>Дайте себе выдохнуть или подарите глубокий отдых любимым</h1>
+    <p class="lead">Год был длинный. Теперь можно лечь, закрыть глаза и по-настоящему глубоко расслабиться. Палсинг — массаж через мягкое ритмичное покачивание.</p>
+    <div class="btns">
+      <button class="btn" type="button" data-ask="session">Записаться на сеанс</button>
+      <button class="btn ghost" type="button" data-ask="gift">Купить сертификат</button>
+    </div>
+    <p class="meta" id="meta" data-pending="session.duration, session.price"></p>
+  </div>
+
+  <div class="flow" aria-hidden="true">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+      <g>
+        <path fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" d="M0 34 C 120 12, 240 12, 360 34 S 600 56, 720 34 S 960 12, 1080 34 S 1320 56, 1440 34 S 1680 12, 1800 34 S 2040 56, 2160 34"/>
+        <path fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".5" d="M0 44 C 120 28, 240 28, 360 44 S 600 60, 720 44 S 960 28, 1080 44 S 1320 60, 1440 44 S 1680 28, 1800 44 S 2040 60, 2160 44"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section class="what" id="what">
+    <div class="wrap">
+      <div class="text">
+        <h2>Когда телу можно просто расслабиться</h2>
+        <p class="first">Палсинг, или пульсирующий массаж, — мягкая телесная практика, основанная на ритмичных покачиваниях, волнообразных движениях и бережном контакте.</p>
+        <p>Во время сеанса тело постепенно погружается в глубокое расслабление. Не нужно ничего делать, стараться или контролировать. Можно просто позволить себе отдохнуть.</p>
+        <ul class="facts">
+          <li><svg class="mark" aria-hidden="true"><use href="#w"/></svg><span>Никаких растираний и разминаний — только мягкие покачивания и лёгкие растяжения.</span></li>
+          <li><svg class="mark" aria-hidden="true"><use href="#w"/></svg><span>Ритм частый и плавный, примерно 110–160 покачиваний в минуту. Темп я подбираю под вас.</span></li>
+        </ul>
+      </div>
+      <figure class="photo" data-pending="media.photos">
+        <img src="assets/texture.webp" width="368" height="694" loading="lazy" alt="Мягкое махровое полотенце и ветка эвкалипта в тёплом свете">
+      </figure>
+    </div>
+  </section>
+
+  <section class="inside" id="inside">
+    <div class="wrap">
+      <h2>Тело отдыхает, а внутри идёт перезагрузка</h2>
+      <p class="intro">Напряжение уходит, дыхание выравнивается, мысли затихают. Дальше каждый идёт на свою глубину.</p>
+      <ul class="depth">
+        <li>Кто-то проваливается в сон.</li>
+        <li>Кто-то видит яркие образы.</li>
+        <li>К кому-то приходят слёзы, кто-то ощущает долгожданное спокойствие или неожиданную ясность.</li>
+      </ul>
+      <p class="outro">Двух одинаковых сеансов не бывает. Каким будет ваш, узнаете только здесь.</p>
+      <svg class="wave divider" aria-hidden="true"><use href="#line"/></svg>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="col">
+        <h2>Время для себя</h2>
+        <p class="intro">Палсинг особенно ценен для тех, кто живёт в ритме «надо успеть» и редко разрешает себе по-настоящему отдохнуть. Обычно приходят:</p>
+        <ul class="list">
+          <li><svg class="mark" aria-hidden="true"><use href="#w"/></svg><span>когда накопилась усталость и хочется выдохнуть;</span></li>
+          <li><svg class="mark" aria-hidden="true"><use href="#w"/></svg><span>когда телу нужны отдых и мягкое внимание;</span></li>
+          <li><svg class="mark" aria-hidden="true"><use href="#w"/></svg><span>когда хочется выпасть из привычного ритма и побыть в спокойствии;</span></li>
+          <li><svg class="mark" aria-hidden="true"><use href="#w"/></svg><span>когда хочется почувствовать тело по-новому.</span></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h2>Что замечают после сеанса</h2>
+        <p class="intro">У каждого по-своему, но чаще всего рассказывают так:</p>
+        <ul class="list">
+          <li><svg class="mark" aria-hidden="true"><use href="#w"/></svg><span>шея, плечи и спина становятся мягче, особенно после сидячей работы;</span></li>
+          <li><svg class="mark" aria-hidden="true"><use href="#w"/></svg><span>вечером легче заснуть, сон глубже;</span></li>
+          <li><svg class="mark" aria-hidden="true"><use href="#w"/></svg><span>в голове тише, тревожных мыслей меньше;</span></li>
+          <li><svg class="mark" aria-hidden="true"><use href="#w"/></svg><span>в теле лёгкость, будто съездили в короткий отпуск.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="wrap">
+      <div class="head">
+        <h2>Всё просто. Можно никуда не спешить.</h2>
+        <ul class="chips">
+          <li><svg class="mark" aria-hidden="true"><use href="#w"/></svg><span>Подойдёт мягкая одежда.</span></li>
+          <li><svg class="mark" aria-hidden="true"><use href="#w"/></svg><span>Говорить не обязательно, спать можно.</span></li>
+          <li data-row data-pending="session.duration"><svg class="mark" aria-hidden="true"><use href="#w"/></svg><span>Сеанс длится <span data-k="session.duration">—</span>.</span></li>
+        </ul>
+      </div>
+      <figure class="video">
+        <video src="assets/session.mp4" poster="assets/session-poster.webp" width="720" height="1280" controls playsinline preload="none" aria-label="Видео: как проходит сеанс палсинга"></video>
+        <figcaption>Так выглядит сеанс</figcaption>
+      </figure>
+      <ol class="steps">
+        <li><p>Знакомимся и обсуждаем ваши пожелания.</p></li>
+        <li><p>Вы устраиваетесь удобно — в своей одежде, под пледом, как вам спокойнее.</p></li>
+        <li><p>Я веду сеанс мягкими ритмичными движениями и покачиваниями. От вас ничего не требуется — можно просто лежать и дышать.</p></li>
+        <li><p>После практики можно спокойно побыть в ощущениях и поделиться впечатлениями.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="gift dark" id="gift">
+    <div class="wrap">
+      <figure class="cert">
+        <img src="assets/certificate.webp" width="1200" height="800" loading="lazy" alt="Подарочный сертификат на сеанс палсинга: тёмно-синий фон, золотая надпись и линия, изображающая руки мастера на спине">
+      </figure>
+      <div class="text">
+        <h2>Подарите не вещь, а время для себя</h2>
+        <p>Иногда лучший подарок — возможность остановиться, расслабиться и почувствовать заботу. Сертификат подойдёт тому, кому давно пора отдохнуть.</p>
+        <dl class="terms">
+          <div data-row data-pending="session.price"><dt>Стоимость</dt><dd class="price" data-k="session.price">—</dd></div>
+          <div><dt>Формат</dt><dd>Именной, электронный.</dd></div>
+          <div data-row data-pending="cert.validity"><dt>Срок действия</dt><dd data-k="cert.validity">—</dd></div>
+          <div><dt>Как получить</dt><dd>Напишите мне, кому дарите, — пришлю реквизиты для перевода и готовый сертификат. Его можно переслать или распечатать.</dd></div>
+        </dl>
+        <div class="btns" style="margin-top:12px">
+          <button class="btn" type="button" data-ask="gift">Купить сертификат</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <figure class="portrait" data-pending="master.photo">
+        <div class="mono" aria-hidden="true">К</div>
+      </figure>
+      <div class="text">
+        <h2>Я Ксения, веду сеансы палсинга</h2>
+        <p class="bio" data-row data-k="master.bio" data-pending="master.bio">—</p>
+        <p data-k="master.training">—</p>
+        <div class="reviews" id="reviews" data-row data-pending="reviews"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final dark" id="final">
+    <div class="wrap">
+      <h2>Войдите в новый год налегке</h2>
+      <svg class="wave divider" aria-hidden="true"><use href="#line"/></svg>
+      <p>Можно успеть до праздников или прийти после — сеансы идут до конца марта. Приходите сами или подарите сеанс тому, кому давно пора отдохнуть.</p>
+      <ul class="info">
+        <li data-row data-pending="session.price">Сеанс — <b data-k="session.price">—</b></li>
+        <li>Где: <b data-k="session.place">—</b></li>
+        <li data-row data-pending="session.dates">Свободные даты: <b data-k="session.dates">—</b></li>
+      </ul>
+      <div class="btns">
+        <button class="btn" type="button" data-ask="session">Записаться на сеанс</button>
+        <button class="btn ghost" type="button" data-ask="gift">Купить сертификат</button>
+      </div>
+      <nav class="contacts" id="contacts" aria-label="Контакты" data-pending="contact.*"></nav>
+      <p class="caution">Палсинг не заменяет лечение. При беременности, недавних травмах и операциях, тромбозе, эпилепсии или обострении болезни сначала посоветуйтесь с врачом и напишите мне.</p>
+      <footer>
+        <span>© 2026 · Палсинг в Петербурге</span><span>Ксения Телегина</span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<div class="bar" id="bar" aria-hidden="true">
+  <button class="btn" type="button" data-ask="session" tabindex="-1">Записаться</button>
+  <button class="btn ghost" type="button" data-ask="gift" tabindex="-1">Купить сертификат</button>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg">
+    <button class="x" type="button" id="dlgClose" aria-label="Закрыть">×</button>
+    <h3 id="dlgTitle" tabindex="-1" autofocus style="outline:none">Запись на сеанс</h3>
+    <p>Напишите в удобный мессенджер — текст уже готов:</p>
+    <p class="msg" id="dlgMsg"></p>
+    <button class="copy" type="button" id="dlgCopy">Скопировать текст</button>
+    <div class="chan" id="dlgChan" data-pending="contact.*"></div>
+    <p class="status" id="dlgStatus" aria-live="polite"></p>
+  </div>
+</dialog>
+
+<!-- Единственное место для изменяемых данных. null = ждём (см. PENDING.md) -->
+<script type="application/json" id="content">
+{
+  "master": {
+    "photo": "assets/ksenia.webp",
+    "bio": "Я исследую телесные практики восстановления и выбрала палсинг как способ заботиться о людях — делиться состоянием тишины и внутренней свободы.",
+    "training": "Училась палсингу и нейрорелаксации в Московском институте релаксологии."
+  },
+  "session": {
+    "duration": "1,5 часа",
+    "price": "3 700 ₽",
+    "place": "центр города и Приморский район",
+    "dates": null
+  },
+  "cert": {
+    "validity": "3 месяца с даты покупки"
+  },
+  "reviews": [],
+  "contact": {
+    "telegram": "Xenaja",
+    "whatsapp": null,
+    "vk": "xenaja"
+  },
+  "messages": {
+    "session": "Здравствуйте, Ксения! Хочу записаться на сеанс палсинга.",
+    "gift": "Здравствуйте, Ксения! Хочу купить подарочный сертификат на сеанс палсинга."
+  }
+}
+</script>
+
+<script>
+{
+  const C = JSON.parse(document.getElementById('content').textContent);
+  const get = k => k.split('.').reduce((o, p) => o == null ? null : o[p], C);
+  const $ = id => document.getElementById(id);
+  const has = v => v != null && v !== '' && !(Array.isArray(v) && !v.length);
+  const done = el => el && el.removeAttribute('data-pending');
+
+  // простые поля: значение есть → подставить и снять метку со строки
+  document.querySelectorAll('[data-k]').forEach(el => {
+    const v = get(el.dataset.k);
+    if (!has(v)) return;
+    el.textContent = v;
+    if (el.dataset.pending) done(el);
+    const row = el.closest('[data-row]');
+    if (row && row.dataset.pending === el.dataset.k) done(row);
+  });
+
+  // строка под кнопками первого экрана
+  const s = C.session;
+  $('meta').textContent = ['Сеансы до и после праздников, до конца марта', s.duration, s.price].filter(has).join(' · ');
+  if (has(s.duration) && has(s.price)) done($('meta'));
+
+  // фото мастера (план Б — монограмма)
+  if (has(C.master.photo)) {
+    const f = document.querySelector('.portrait');
+    const img = new Image();
+    img.src = C.master.photo; img.loading = 'lazy'; img.width = 680; img.height = 850;
+    img.alt = 'Ксения Телегина, мастер палсинга';
+    f.replaceChildren(img); done(f);
+  }
+
+  // отзывы: только реальные, с именем
+  if (has(C.reviews)) {
+    const box = $('reviews');
+    C.reviews.forEach(r => {
+      const q = document.createElement('blockquote');
+      const p = document.createElement('p'); p.textContent = r.text;
+      const c = document.createElement('cite'); c.textContent = r.name;
+      q.append(p, c); box.append(q);
+    });
+    done(box);
+  }
+
+  // каналы связи
+  const ct = C.contact;
+  const channels = [
+    has(ct.telegram) && { name: 'Telegram', url: () => 'https://t.me/' + ct.telegram.replace(/^@/, '') },
+    has(ct.whatsapp) && { name: 'WhatsApp', url: t => 'https://wa.me/' + ct.whatsapp.replace(/\D/g, '') + '?text=' + encodeURIComponent(t) },
+    has(ct.vk) && { name: 'ВКонтакте', url: () => 'https://vk.me/' + ct.vk }
+  ].filter(Boolean);
+  const link = (ch, text, cls) => {
+    const a = document.createElement('a');
+    a.href = ch.url(text); a.target = '_blank'; a.rel = 'noopener';
+    if (cls) a.className = cls;
+    return a;
+  };
+  channels.forEach(ch => { const a = link(ch, C.messages.session); a.textContent = ch.name; $('contacts').append(a); });
+  if (channels.length) { done($('contacts')); done($('dlgChan')); }
+
+  // диалог «написать»
+  const dlg = $('dlg');
+  const titles = { session: 'Запись на сеанс', gift: 'Подарочный сертификат' };
+  let current = 'session';
+  const open = kind => {
+    current = kind;
+    $('dlgTitle').textContent = titles[kind];
+    $('dlgMsg').textContent = C.messages[kind];
+    $('dlgStatus').textContent = '';
+    $('dlgChan').replaceChildren(...channels.map((ch, i) => {
+      const a = link(ch, C.messages[kind], 'btn' + (i ? ' ghost' : ''));
+      a.textContent = 'Написать в ' + ch.name;
+      return a;
+    }));
+    if (!channels.length) $('dlgChan').textContent = 'Здесь появятся кнопки мессенджеров.';
+    dlg.showModal();
+  };
+  document.querySelectorAll('[data-ask]').forEach(b => b.addEventListener('click', () => open(b.dataset.ask)));
+  $('dlgClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+  $('dlgCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(C.messages[current]); $('dlgStatus').textContent = 'Текст скопирован — вставьте его в чат.'; }
+    catch { $('dlgStatus').textContent = 'Не получилось скопировать — выделите текст выше вручную.'; }
+  });
+
+  // мобильная полоса: видна после первого экрана и до финального блока
+  const bar = $('bar');
+  const seen = { top: true, final: false };
+  const barObserver = new IntersectionObserver(es => {
+    es.forEach(e => { seen[e.target.id] = e.isIntersecting; });
+    const on = !seen.top && !seen.final;
+    bar.classList.toggle('on', on);
+    bar.setAttribute('aria-hidden', String(!on));
+    bar.querySelectorAll('button').forEach(b => { b.tabIndex = on ? 0 : -1; });
+  });
+  barObserver.observe($('top'));
+  barObserver.observe($('final'));
+}
+</script>
+</body>
+</html>
