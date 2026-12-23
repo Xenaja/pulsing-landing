@@ -168,13 +168,13 @@ section{padding:var(--sec) var(--pad)}
 .gift{background:radial-gradient(90% 70% at 20% 30%,#123555 0%,var(--navy) 65%) var(--navy)}
 .gift .wrap{display:grid;gap:44px;align-items:center}
 /* конверт: сертификат «достаётся» при появлении блока */
-.cert{margin:0;padding-top:30%}
+.cert{margin:0;padding-top:24%}
 .env{position:relative;aspect-ratio:3/2;perspective:1100px}
 .env > *{position:absolute}
 .env-back{inset:0;border-radius:8px;background:#0a213b;box-shadow:inset 0 0 0 1px rgba(216,176,122,.35),0 30px 60px -24px rgba(0,0,0,.7)}
-.env svg{display:block;width:100%;height:100%;overflow:visible}
-.env-front{inset:0;z-index:3;pointer-events:none}
-.flap{left:0;top:0;width:100%;height:56%;z-index:1;transform-origin:50% 0;transform:rotateX(180deg)}
+.env svg{display:block;width:100%;overflow:visible}
+.env-front{inset:0;height:100%;z-index:3;pointer-events:none}
+.flap{left:0;top:0;width:100%;height:40%;z-index:1;transform-origin:50% 0;transform:rotateX(180deg)}
 .seal{opacity:0}
 .card{left:4%;right:4%;top:4%;z-index:5;transform:translateY(-14%) rotate(-2deg) scale(1.03);transform-origin:50% 100%}
 .card img{width:100%;border-radius:8px;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(216,176,122,.35)}
@@ -386,13 +386,13 @@ html:not([data-env="dev"]) [data-pending][data-row]{display:none}
           <div class="card"><img src="assets/certificate.webp" width="1200" height="800" loading="lazy" alt="Подарочный сертификат на сеанс палсинга: тёмно-синий фон, золотая надпись и линия, изображающая руки мастера на спине"></div>
           <svg class="env-front" viewBox="0 0 300 200" preserveAspectRatio="none" aria-hidden="true">
             <defs><linearGradient id="envG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11305a"/><stop offset="1" stop-color="#0b2341"/></linearGradient></defs>
-            <path d="M0 0 L150 105 L300 0 V192 Q300 200 292 200 H8 Q0 200 0 192 Z" fill="url(#envG)"/>
-            <path d="M0 200 L132 114 M300 200 L168 114" fill="none" stroke="#d8b07a" stroke-opacity=".3" stroke-width="1" vector-effect="non-scaling-stroke"/>
-            <path d="M0 0 L150 105 L300 0" fill="none" stroke="#d8b07a" stroke-opacity=".75" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <path d="M0 0 L126 68 Q150 82 174 68 L300 0 V192 Q300 200 292 200 H8 Q0 200 0 192 Z" fill="url(#envG)"/>
+            <path d="M0 200 L124 120 M300 200 L176 120" fill="none" stroke="#d8b07a" stroke-opacity=".3" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <path d="M0 0 L126 68 Q150 82 174 68 L300 0" fill="none" stroke="#d8b07a" stroke-opacity=".75" stroke-width="1" vector-effect="non-scaling-stroke"/>
           </svg>
-          <svg class="flap" viewBox="0 0 300 112" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0 0 L150 110 L300 0 Z" fill="#14365f" stroke="#d8b07a" stroke-opacity=".75" stroke-width="1" vector-effect="non-scaling-stroke"/>
-            <g class="seal"><circle cx="150" cy="94" r="13" fill="#d8b07a"/><path d="M140 94 C 143 89, 147 89, 150 94 S 157 99, 160 94" fill="none" stroke="#0a213b" stroke-width="1.4"/></g>
+          <svg class="flap" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 0 L126 68 Q150 82 174 68 L300 0 Z" fill="#14365f" stroke="#d8b07a" stroke-opacity=".75" stroke-width="1" vector-effect="non-scaling-stroke"/>
+            <g class="seal"><circle cx="150" cy="60" r="12" fill="#d8b07a"/><path d="M141 60 C 144 55.5, 147 55.5, 150 60 S 156 64.5, 159 60" fill="none" stroke="#0a213b" stroke-width="1.4"/></g>
           </svg>
         </div>
       </figure>
